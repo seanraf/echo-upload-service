@@ -5,7 +5,8 @@ app = "echo-upload-service"
 primary_region = "iad" # US East (closest to most users)
 
 [build]
-  dockerfile = "Dockerfile"
+  builder = "heroku/buildpacks:20"
+  buildpacks = ["heroku/nodejs"]
 
 [env]
   PORT = "3001"

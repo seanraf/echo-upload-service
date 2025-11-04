@@ -72,12 +72,18 @@ fly auth login
 2. **Launch the app** (first time only):
 ```bash
 cd upload-service
-fly launch
+fly launch --no-deploy
 
 # Follow the prompts:
+# - Accept the detected NodeJS runtime (buildpacks)
 # - Choose app name: echo-upload-service (or custom)
 # - Choose region: iad (US East) or closest to you
-# - Don't deploy yet (we need to set secrets first)
+```
+
+If you previously generated a launch manifest for a Docker app, overwrite it so it matches the NodeJS plan:
+
+```bash
+fly launch --no-deploy --overwrite
 ```
 
 3. **Set environment secrets:**
